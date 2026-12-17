@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Palettes: {{BRIEF}}</title>
+<style>
+/* Hallmark · matisse palette page · theme: custom · idea: "bare paper and one drawn line, after Matisse's late cut-outs" · vibe: "quiet, drawn, neutral, exact" · redesign: full · axes: light/humanist-sans/neutral · genre: editorial */
+/* Every page colour is a pure grey on purpose: a tinted page changes how the palettes look. */
+:root{
+  --paper:#F3F3F3;--sheet:#FBFBFB;--ink:#1E1E1E;--soft:#595959;--faint:#808080;--row:#E9E9E9;
+  --body:Helvetica,"Helvetica Neue",Arial,sans-serif;--pad:24px;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='14' preserveAspectRatio='none' viewBox='0 0 900 14'%3E%3Cpath d='M0 7C90 3 190 10 300 7S520 4 620 8S820 5 900 7' fill='none' stroke='%23707070' stroke-width='1.3'/%3E%3C/svg%3E");
+  --squiggle:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='12' viewBox='0 0 15 12'%3E%3Cpath d='M1 7.2C1.8 3.6 3.3 3.2 4.2 6S6.4 9.2 7.5 6.4 10 5.3 13.8 5.9M10.4 2.4C11.4 3.9 12.6 5.1 14 5.8 12.7 6.7 11.7 7.9 11.1 9.6' fill='none' stroke='%23707070' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;padding:0 var(--pad) 64px;background:var(--paper);color:var(--ink);font:15px/1.5 var(--body);font-synthesis:none}
+main{max-width:2560px;margin:auto}
+/* The header is short, so that the first palettes show at once. */
+.top{padding:28px 0 24px}
+.top .logo{width:168px;margin:0 0 18px -3px}.top .logo svg{display:block;width:100%;height:auto}
+h1{font:700 clamp(26px,2.2vw,38px)/1.12 var(--body);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance;overflow-wrap:break-word}
+.hint{list-style:none;max-width:80ch;margin:0;padding:0;font-size:15px;color:var(--soft)}
+.hint li{position:relative;padding-left:22px;text-wrap:pretty}
+.hint li::before{content:"";position:absolute;left:0;top:.36em;width:15px;height:12px;background:var(--squiggle) no-repeat}
+.hint .dot{font-size:8px;font-weight:700;vertical-align:2px;color:var(--ink)}
+.hint li+li{margin-top:2px}
+.tips summary{width:fit-content;padding:8px 0;list-style:none;cursor:pointer;font-size:15px;line-height:1.2;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tips summary::-webkit-details-marker{display:none}
+.tips summary:hover,.tips[open] summary{text-decoration-thickness:2px}
+.tips summary:active{color:var(--soft)}
+.tips summary:focus-visible{outline-offset:2px}
+.tips[open] summary span:first-child,.tips:not([open]) summary span:last-child{display:none}
+.tips .hint{margin-top:8px}
+h2{font:700 22px/1.2 var(--body);letter-spacing:-.01em;margin:0;padding-top:28px;background:var(--wave) 0 0/900px 14px repeat-x}
+section+section{margin-top:56px}
+section>p{margin:2px 0 16px;color:var(--soft)}
+.notice{margin:0 0 24px;border:1px solid var(--ink);padding:12px 16px}
+/* 1, 2 or 4 columns. Never 3, because each source has 4 palettes and one would be left alone. */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0 40px;margin-bottom:-48px}
+@media (max-width:480px){:root{--pad:12px}}
+@media (min-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.hint{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 56px;max-width:none}.hint li+li{margin-top:0}}
+@media (min-width:1560px){:root{--pad:40px}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Cards in one row share their row heights, so that the titles, buttons and swatches line up when a colour name takes two lines.
+   The size container is on the parts, not on the card, because a container can stop the subgrid. */
+article{position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;padding-bottom:48px}
+.stripes,.codes,.caption,.get{container-type:inline-size}
+.pictures{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pictures svg{display:block;width:100%;height:auto}
+button{border:0;cursor:pointer;font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+/* The plain palette: equal stripes with no text on the colour. */
+.plain{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 3;grid-template-rows:subgrid;margin-top:20px}
+.stripes{display:flex}
+.stripes button{flex:1;height:170px}
+.codes{display:flex;padding-top:8px;font-size:12px;line-height:1.35;color:var(--soft)}
+.codes div{flex:1;min-width:0;padding-right:8px}
+.codes b{color:var(--ink)}
+.caption{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0 20px;background:var(--wave) 0 100%/900px 14px repeat-x}
+.caption>div{flex:1;min-width:0}
+.caption h3{font:700 24px/1.2 var(--body);letter-spacing:-.01em;margin:0}
+.caption p{margin:2px 0 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
+.caption a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+/* The section heading names the source, so the card does not repeat it. The saved image and screen readers still use this text. */
+.badge{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* Downloads: a picture, or a palette file for an app. */
+.get{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:4px}
+.get>button{padding:12px 0;background:none;text-align:left;font-weight:700;font-size:min(14px,3.7cqi);white-space:nowrap;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.get>button:hover,.get>button[aria-expanded=true]{text-decoration-thickness:2.5px}
+.get>button:active{color:var(--soft)}
+.get button:focus-visible{outline-offset:2px}
+#apps{position:absolute;z-index:1;top:calc(100% + 4px);left:0;right:0;background:var(--sheet);border:1.5px solid var(--ink);padding:4px}
+article:has(#apps){z-index:1}
+#apps button{display:flex;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;background:none;text-align:left;font-size:14px}
+#apps button:hover,#apps button:focus-visible{background:var(--row)}
+#apps button:focus-visible{outline-offset:-3px}
+#apps b{font-weight:400}
+#apps b,#apps span{flex:none}
+#apps span{order:1;color:var(--soft)}
+.help{display:inline-grid;place-items:center;width:17px;height:17px;margin-left:8px;border:1.2px solid var(--soft);border-radius:50%;font:600 11px/1 var(--body);color:var(--soft);cursor:help}
+.help:hover{background:var(--ink);border-color:var(--ink);color:var(--sheet)}
+/* The help is pale grey text in the row, after the ?. A narrow card has no room there, so it goes on a line below. */
+#tip{display:none;flex:1;min-width:0;align-self:center;margin:-8px 0;font-size:12px;line-height:1.2;text-wrap:balance;color:var(--faint)}
+b:has(.help:hover)~#tip,button:focus-visible>#tip,#tip.show{display:block}
+@container (max-width:520px){#apps button:has(#tip){flex-wrap:wrap;row-gap:4px}#apps button:has(#tip) span{margin-left:auto}#tip{order:2;flex:0 0 100%;margin:0}}
+.why{margin:16px 0;text-wrap:pretty}
+.role{display:grid;grid-template-columns:repeat(4,1fr);gap:2px 8px;margin:0 0 12px}
+.role h4{grid-column:1/-1;font-size:13px;font-weight:600;margin:0}
+.paint{background:none;padding:0;color:var(--soft);font-size:12px;text-align:center}
+.paint svg{display:block;width:100%;max-width:112px;margin:auto}
+.paint.src{color:var(--ink);font-weight:700}
+.paint.src span::before{content:"● ";font-size:8px;vertical-align:2px}
+/* Narrow cards: the codes shrink with the card, so that a hex code never breaks onto two lines. */
+@container (max-width:460px){.codes div{font-size:min(12px,3.3cqi)}.codes:has(div:nth-child(6)) div{font-size:min(12px,2.6cqi)}.codes div{padding-right:4px}.codes b{white-space:nowrap}.stripes button{height:150px}.caption h3{font-size:21px}}
+#said{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--sheet);padding:8px 16px}
+#said:empty{display:none}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="cut" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="fine"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="2.5" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<main>
+<header class="top">
+<div class="logo">{{LOGO}}</div>
+<h1>{{HEADING}}</h1>
+<!--tips--><ul class="hint" role="list">
+<li>Click a colour to copy its hex code.</li>
+<li>Original palette colours are labelled with <span class="dot" role="img" aria-label="a dot">●</span></li>
+<li>Other swatches are suggested tints and shades from this skill.</li>
+<li>Save a palette as an image, or download a palette file for your drawing app.</li>
+</ul><!--/tips--></header>
+{{NOTICE}}{{BODY}}
+</main><div id="said" role="status"></div>
+<script>
+let t;document.addEventListener('click',async e=>{const b=e.target.closest('[data-hex]');if(!b)return;
+let m='Copied '+b.dataset.hex;
+try{await navigator.clipboard.writeText(b.dataset.hex)}catch{m=b.dataset.hex}
+say(m)});
+function say(m){const s=document.getElementById('said');s.textContent=m;clearTimeout(t);t=setTimeout(()=>s.textContent='',1600)}
+
+/* Takes the same drawing commands as a canvas, but writes SVG. Text stays text, and each colour is a named group. */
+function svgPen(W,H,title){let out='',s={m:new DOMMatrix,globalAlpha:1,textAlign:'left'};const stack=[];
+  const n=v=>+v.toFixed(3),at=()=>{const{a,b,c,d,e,f}=s.m;return s.m.isIdentity?'':` transform="matrix(${[a,b,c,d,e,f].map(n).join(' ')})"`},
+    line=()=>` fill="none" stroke="${s.strokeStyle}" stroke-width="${s.lineWidth}"${s.lineCap?` stroke-linecap="${s.lineCap}" stroke-linejoin="${s.lineJoin}"`:''}`,fade=()=>s.globalAlpha<1?` opacity="${s.globalAlpha}"`:'';
+  const pen={save(){stack.push({...s})},restore(){s=stack.pop()},transform(...m){s.m=s.m.multiply(new DOMMatrix(m))},
+    translate(x,y){s.m=s.m.translate(x,y)},scale(x,y){s.m=s.m.scale(x,y)},
+    fillRect(x,y,w,h){out+=`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${s.fillStyle}"/>`},
+    strokeRect(x,y,w,h){out+=`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${line()}/>`},
+    fill(d){out+=`<path d="${d}"${at()} fill="${s.fillStyle}"${fade()}/>`},stroke(d){out+=`<path d="${d}"${at()}${line()}${fade()}/>`},
+    fillText(text,x,y){if(!text)return;const[,weight,size,family]=s.font.match(/^(\d+ )?(\d+)px (.*)$/);
+      out+=`<text x="${n(x)}" y="${n(y)}" font-family="${esc(family)}" font-size="${size}" font-weight="${(weight||'400').trim()}" fill="${s.fillStyle}"${{center:' text-anchor="middle"',right:' text-anchor="end"'}[s.textAlign]||''}>${esc(text)}</text>`},
+    open(name){out+=`<g id="${esc(name)}">`},close(){out+='</g>'},
+    svg:()=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><title>${esc(title)}</title>${out}</svg>\n`};
+  for(const k of['font','fillStyle','strokeStyle','lineWidth','lineCap','lineJoin','globalAlpha','textAlign'])Object.defineProperty(pen,k,{set:v=>s[k]=v});
+  return pen}
+/* A long title stays on one line: it stops after the last whole word that fits. The full title is in the tooltip and for screen readers. */
+function cutTitle(text,fits){if(fits(text))return text;
+  const words=text.replace(/…$/,'').split(' ');let s;
+  do{words.pop();s=words.join(' ').replace(/[\s,;:.(\u2013\u2014-]+$/,'')+'…'}while(words.length>1&&!fits(s));
+  return s}
+function fullTitle(card){const h=card.querySelector('h3');return h.dataset.full??=h.textContent}
+function fitTitles(){for(const h of document.querySelectorAll('.caption h3')){const full=fullTitle(h.closest('article')),t=h.querySelector('a')||h.firstChild;if(!t.style)continue;
+  t.style.whiteSpace='nowrap';t.textContent=cutTitle(full,s=>{t.textContent=s;return t.getBoundingClientRect().width<=h.clientWidth});
+  if(t.textContent===full){t.removeAttribute('title');t.removeAttribute('aria-label')}else{t.title=full;t.setAttribute('aria-label',full)}}}
+fitTitles();new ResizeObserver(fitTitles).observe(document.querySelector('main'));
+/* Draws one card as an image: the flat stripes, the codes, the source and the painted swatches. Returns a canvas, or SVG text. */
+function paletteImage(card,svg){
+  const $=q=>card.querySelector(q),all=(q,n=card)=>[...n.querySelectorAll(q)];
+  const W=1200,M=48,IN=W-2*M,sans=getComputedStyle(document.body).fontFamily,head=getComputedStyle($('h3')).fontFamily;
+  const canvas=document.createElement('canvas');let g=canvas.getContext('2d');
+  const wrap=(text,font,width)=>{g.font=font;const out=[''];for(const w of text.split(' ')){const s=(out.at(-1)+' '+w).trim();
+    if(out.at(-1)&&g.measureText(s).width>width)out.push(w);else out[out.length-1]=s}return out};
+  const write=(lines,x,y,font,fill,step,align='left')=>{g.font=font;g.fillStyle=fill;g.textAlign=align;lines.forEach((l,i)=>g.fillText(l,x,y+i*step))};
+  const cols=all('.stripes button').map(b=>b.dataset.hex),cw=IN/cols.length;
+  const names=all('.codes div').map(d=>wrap([...d.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '),`19px ${sans}`,cw-16));
+  g.font=`700 46px ${head}`;const title=[cutTitle(fullTitle(card),s=>g.measureText(s).width<=IN)];
+  const meta=wrap($('.caption p').dataset.credit,`22px ${sans}`,IN);
+  const roles=all('.role'),barH=380,rowH=150;
+  const yCode=M+barH+34,yTitle=yCode+Math.max(...names.map(n=>n.join('')?n.length:0))*25+68;
+  const yMeta=yTitle+(title.length-1)*54+38,yLine=yMeta+(meta.length-1)*30+26,yRole=yLine+50;
+  const H=yRole+Math.ceil(roles.length/2)*(rowH+44)+M+30;
+  const home='• github.com/pikelet/matisse';g.font=`15px ${sans}`;const homeW=g.measureText(home).width;
+  if(svg)g=svgPen(W,H,$('.badge').textContent+' '+fullTitle(card));
+  else{canvas.width=W*2;canvas.height=H*2;g=canvas.getContext('2d');g.scale(2,2)}
+  g.fillStyle='#F3F3F3';g.fillRect(0,0,W,H);
+  cols.forEach((h,i)=>{const a=Math.round(M+i*cw),b=Math.round(M+(i+1)*cw);g.open?.(`palette ${i+1} ${h}`);g.fillStyle=h;g.fillRect(a,M,b-a,barH);
+    write([h],a,yCode,`700 21px ${sans}`,'#1C1C1C',0);write(names[i],a,yCode+26,`19px ${sans}`,'#555',25);g.close?.()});
+  g.strokeStyle='#DCDCDC';g.lineWidth=1.5;g.strokeRect(M,M,IN,barH);
+  write(title,M,yTitle,`700 46px ${head}`,'#1C1C1C',54);write(meta,M,yMeta,`22px ${sans}`,'#555',30);
+  const wave='M0 7C90 3 190 10 300 7S520 4 620 8S820 5 900 7';   /* the pencil line of the page (--wave) */
+  g.open?.('pencil line');g.save();g.translate(M,yLine);g.scale(IN/900,IN/900);g.strokeStyle='#707070';g.lineWidth=1.3;g.stroke(svg?wave:new Path2D(wave));g.restore();g.close?.();
+  const half=(IN-40)/2,sw=half/4;
+  roles.forEach((r,i)=>{const x=M+(i%2)*(half+40),y=yRole+(i>>1)*(rowH+44);
+    write([r.querySelector('h4').textContent],x,y+16,`600 20px ${sans}`,'#1C1C1C',0);
+    all('.paint',r).forEach((b,j)=>{const art=b.querySelector('svg'),v=art.viewBox.baseVal,k=(sw-10)/v.width;
+      g.open?.(`${r.querySelector('h4').textContent} ${j+1} ${b.dataset.hex}`);g.save();g.translate(x+j*sw,y+26);g.scale(k,k);g.translate(-v.x,-v.y);
+      for(const p of art.querySelectorAll('path')){g.save();const m=p.transform.baseVal.consolidate()?.matrix;if(m)g.transform(m.a,m.b,m.c,m.d,m.e,m.f);
+        g.globalAlpha=+(p.getAttribute('opacity')??1);const d=svg?p.getAttribute('d'):new Path2D(p.getAttribute('d'));g.fillStyle=p.getAttribute('fill');g.fill(d);
+        if(p.getAttribute('stroke')){g.strokeStyle=p.getAttribute('stroke');g.lineWidth=+p.getAttribute('stroke-width');g.stroke(d)}g.restore()}
+      g.restore();
+      const src=b.classList.contains('src');
+      write([(src?'● ':'')+b.dataset.hex],x+j*sw+(sw-10)/2,y+26+v.height*k+20,`${src?700:400} 17px ${sans}`,src?'#1C1C1C':'#555',0,'center');g.close?.()})});
+  /* "made with matisse • address", bottom right, with the words as high as the small letters of the logo. The logo is the one at the top of the page; its letters stand on the text baseline. */
+  const logo=document.querySelector('.logo svg'),box=logo.viewBox.baseVal,lk=91/box.width,lx=W-M-homeW-3-91,yMade=H-M;
+  g.open?.('made with matisse');write(['made with'],lx-6,yMade,`15px ${sans}`,'#555',0,'right');write([home],W-M,yMade,`15px ${sans}`,'#555',0,'right');
+  g.save();g.translate(lx,yMade);g.scale(lk,lk);g.translate(-box.x,-306);g.lineWidth=15;g.lineCap=g.lineJoin='round';
+  for(const p of logo.querySelectorAll('path')){const d=p.getAttribute('d');g.strokeStyle=p.getAttribute('stroke');g.stroke(svg?d:new Path2D(d))}
+  g.restore();g.close?.();
+  return svg?g.svg():canvas;
+}
+function saveImage(box,ext){const card=box.closest('article'),name=box.dataset.file+'-card';
+  if(ext==='svg')return save(new Blob([paletteImage(card,true)],{type:'image/svg+xml'}),name+'.svg');   /* -card keeps it apart from the Figma palette file, which is also .svg */
+  paletteImage(card).toBlob(blob=>blob?save(blob,name+'.png'):say('The PNG could not be made'),'image/png')}
+function save(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),10000);say('Saved '+name)}
+
+/* Palette files. The source colours come first, then each role from deep to tint. */
+function paletteList(card){
+  const list=[...card.querySelectorAll('.codes div')].map((d,i)=>({hex:d.querySelector('b').textContent,
+    name:[...d.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')||'Source '+(i+1)}));
+  for(const r of card.querySelectorAll('.role')){const role=r.querySelector('h4').textContent,two=role.includes(',')&&role.split(', ');
+    r.querySelectorAll('.paint').forEach((b,i)=>list.push({hex:b.dataset.hex,name:two?two[i]:role+' '+['deep','main','soft','tint'][i]}))}
+  for(const c of list)c.rgb=[1,3,5].map(i=>parseInt(c.hex.slice(i,i+2),16));
+  return{name:card.querySelector('.badge').textContent+' '+fullTitle(card),url:card.querySelector('h3 a')?.href||'',list}}
+/* A small big-endian writer, for the binary formats. */
+function bytes(){const out=[],put=(n,set)=>{const b=new Uint8Array(n);set(new DataView(b.buffer));out.push(...b)};
+  return{out,u16:v=>put(2,d=>d.setUint16(0,v)),u32:v=>put(4,d=>d.setUint32(0,v)),f32:v=>put(4,d=>d.setFloat32(0,v)),
+    text:s=>{for(const c of s)out.push(c.charCodeAt(0))},utf16(s){for(let i=0;i<s.length;i++)this.u16(s.charCodeAt(i));this.u16(0)}}}
+/* A zip with one file that is not compressed: this is what a Procreate .swatches file is. */
+function zip(name,text){const data=new TextEncoder().encode(text);let crc=-1;
+  for(const v of data){crc^=v;for(let k=0;k<8;k++)crc=crc>>>1^(crc&1?0xEDB88320:0)}crc=~crc>>>0;
+  const n=data.length,le=(...p)=>p.flatMap(([v,size])=>Array.from({length:size},(_,i)=>v>>>8*i&255)),file=[...new TextEncoder().encode(name)];
+  const info=le([20,2],[0,2],[0,2],[0,2],[0x21,2],[crc,4],[n,4],[n,4],[file.length,2],[0,2]);
+  const local=[...le([0x04034b50,4]),...info,...file,...data];
+  const central=[...le([0x02014b50,4],[20,2]),...info,...le([0,2],[0,2],[0,2],[0,4],[0,4]),...file];
+  return new Uint8Array([...local,...central,...le([0x06054b50,4],[0,2],[0,2],[1,2],[1,2],[central.length,4],[local.length,4],[0,2])])}
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const FORMATS={
+  swatches:p=>zip('Swatches.json',JSON.stringify([{name:p.name,swatches:p.list.slice(0,30).map(({rgb})=>{
+    const[r,g,b]=rgb.map(v=>v/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);
+    const h=!d?0:v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4;
+    return{hue:h/6,saturation:v?d/v:0,brightness:v,alpha:1,colorSpace:0}})}])),
+  ase(p){const w=bytes();w.text('ASEF');w.u16(1);w.u16(0);w.u32(p.list.length);
+    for(const c of p.list){w.u16(1);w.u32(2+(c.name.length+1)*2+4+12+2);w.u16(c.name.length+1);w.utf16(c.name);w.text('RGB ');c.rgb.forEach(v=>w.f32(v/255));w.u16(2)}
+    return new Uint8Array(w.out)},
+  aco(p){const w=bytes();for(const version of[1,2]){w.u16(version);w.u16(p.list.length);
+    for(const c of p.list){w.u16(0);c.rgb.forEach(v=>w.u16(v*257));w.u16(0);if(version===2){w.u32(c.name.length+1);w.utf16(c.name)}}}
+    return new Uint8Array(w.out)},
+  /* A macOS colour list (NSColorList) as an XML keyed archive. NSID 7 is the sRGB colour space. */
+  clr(p){const n=p.list.length,end=2+2*n,ref=i=>`<dict><key>CF$UID</key><integer>${i}</integer></dict>`,data=s=>`<data>${btoa(s)}</data>`;
+    const array=from=>`<dict><key>$class</key>${ref(end+1)}<key>NS.objects</key><array>${p.list.map((_,i)=>ref(from+i)).join('')}</array></dict>`;
+    const type=(...names)=>`<dict><key>$classes</key><array>${names.map(x=>`<string>${x}</string>`).join('')}</array><key>$classname</key><string>${names[0]}</string></dict>`;
+    const objects=['<string>$null</string>',array(2),...p.list.map(c=>`<string>${esc(c.name)}</string>`),
+      ...p.list.map(c=>{const v=c.rgb.map(x=>+(x/255).toFixed(10)).join(' ');
+        return`<dict><key>$class</key>${ref(end+2)}<key>NSColorSpace</key><integer>1</integer><key>NSComponents</key>${data(v+' 1')}<key>NSCustomColorSpace</key>${ref(end)}<key>NSRGB</key>${data(v+'\0')}</dict>`}),
+      `<dict><key>$class</key>${ref(end+3)}<key>NSID</key><integer>7</integer></dict>`,
+      type('NSMutableArray','NSArray','NSObject'),type('NSColor','NSObject'),type('NSColorSpace','NSObject'),array(2+n)];
+    return`<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">\n<plist version="1.0"><dict><key>$archiver</key><string>NSKeyedArchiver</string><key>$objects</key><array>${objects.join('')}</array><key>$top</key><dict><key>NSColors</key>${ref(end+4)}<key>NSKeys</key>${ref(1)}</dict><key>$version</key><integer>100000</integer></dict></plist>\n`},
+  gpl:p=>`GIMP Palette\nName: ${p.name}\n#${p.url&&' '+p.url}\n`+p.list.map(c=>c.rgb.map(v=>String(v).padStart(3)).join(' ')+'\t'+c.name).join('\n')+'\n',
+  svg(p){const n=p.list.findIndex(c=>c.name==='lead deep');
+    let x=0,y=0,out='';p.list.forEach((c,i)=>{if(i===n||i>n&&(i-n)%4===0){x=0;y+=130}
+      out+=`<g id="${esc(c.name)}"><rect x="${x}" y="${y}" width="120" height="80" fill="${c.hex}"/><text x="${x}" y="${y+96}">${esc(c.name)}</text><text x="${x}" y="${y+111}">${c.hex}</text></g>`;x+=130});
+    const W=Math.max(n,4)*130-10;
+    return`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${y+120}" viewBox="0 0 ${W} ${y+120}" font-family="sans-serif" font-size="11" fill="#1C1C1C"><title>${esc(p.name)}</title>${out}</svg>\n`}};
+const APPS=[['Procreate','swatches'],['Photoshop, Illustrator, InDesign','ase'],['Affinity','ase'],['Clip Studio Paint','aco'],['FireAlpaca','aco'],['Pixelmator Pro','clr'],['macOS native colour picker','clr','built-in macOS apps, 3rd-party apps using the Colors window'],['Krita, GIMP, Inkscape','gpl'],['Figma, Sketch','svg']];
+const IMAGES=[['PNG','png'],['SVG','svg']];
+const menu=document.createElement('div');let opener;menu.id='apps';
+const rows=list=>list.map(([n,x,tip])=>`<button data-ext="${x}"${tip?' aria-describedby="tip"':''}><b>${n}${tip?'<i class="help" aria-hidden="true">?</i>':''}</b>${list===APPS?`<span>.${x}</span>`:''}${tip?`<small id="tip" role="tooltip">${tip}</small>`:''}</button>`).join('');
+function closeMenu(focus){menu.remove();opener?.setAttribute('aria-expanded','false');if(focus)opener?.focus();opener=null}
+document.addEventListener('click',e=>{const open=e.target.closest('.image,.app'),item=e.target.closest('#apps button');
+  if(e.target.closest('.help,#tip'))return void menu.querySelector('#tip').classList.toggle('show');   /* a tap on ? shows the help and downloads nothing */
+  if(item){const box=item.closest('.get'),x=item.dataset.ext;
+    if(opener.matches('.image'))saveImage(box,x);
+    else save(new Blob([FORMATS[x](paletteList(box.closest('article')))],{type:x==='svg'?'image/svg+xml':'application/octet-stream'}),box.dataset.file+'.'+x);
+    return closeMenu(true)}
+  const same=open===opener;closeMenu();
+  if(open&&!same){opener=open;menu.innerHTML=rows(open.matches('.image')?IMAGES:APPS);open.after(menu);open.setAttribute('aria-expanded','true')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.isConnected)closeMenu(true)});
+</script></body></html>
