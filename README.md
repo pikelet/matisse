@@ -31,7 +31,7 @@ Each palette appears in the same four pictures: tulips in a jar, a cat asleep on
 /matisse Silver-white winters that melt into springs
 ```
 
-The animation at the top scrolls through the page that this brief made. To view the page yourself, see [pikelet.github.io/matisse](https://pikelet.github.io/matisse/).
+The animation at the top scrolls through the page that this prompt made. To view the page yourself, with additional examples, see [pikelet.github.io/matisse](https://pikelet.github.io/matisse/).
 
 matisse also gives a reason for each palette and recommends one. For this brief, it chose a Monet:
 
@@ -61,8 +61,8 @@ Start a new Claude Code session, then type `/matisse` and your brief.
 Type `/matisse` with a brief, or ask for a palette in your own words.
 
 ```text
-/matisse a cosy rainy afternoon in with coffee, books and a cat
-/matisse something that goes with #FF8669
+/matisse colours from pokemon pokopia
+/matisse something that goes with #f85ba2
 ```
 
 Then ask for changes, such as "more purples" or "swap the second one".
