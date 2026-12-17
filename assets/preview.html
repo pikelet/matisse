@@ -59,6 +59,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var
 .caption h3{font:700 24px/1.2 var(--body);letter-spacing:-.01em;margin:0}
 .caption p{margin:2px 0 0;font-size:14px;color:var(--soft);overflow-wrap:anywhere}
 .caption a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+.dots{padding:0 10px 0 1px;margin-right:-10px;background:none;letter-spacing:inherit}
+.dots:hover{color:var(--soft)}
+.dots:focus-visible{outline-offset:0}
 /* The section heading names the source, so the card does not repeat it. The saved image and screen readers still use this text. */
 .badge{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Downloads: a picture, or a palette file for an app. */
@@ -128,15 +131,23 @@ function svgPen(W,H,title){let out='',s={m:new DOMMatrix,globalAlpha:1,textAlign
     svg:()=>`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><title>${esc(title)}</title>${out}</svg>\n`};
   for(const k of['font','fillStyle','strokeStyle','lineWidth','lineCap','lineJoin','globalAlpha','textAlign'])Object.defineProperty(pen,k,{set:v=>s[k]=v});
   return pen}
-/* A long title stays on one line: it stops after the last whole word that fits. The full title is in the tooltip and for screen readers. */
+/* On the page, a long title stays on one line: it stops after the last whole word that fits. Then three dots open the complete name. */
 function cutTitle(text,fits){if(fits(text))return text;
-  const words=text.replace(/…$/,'').split(' ');let s;
-  do{words.pop();s=words.join(' ').replace(/[\s,;:.(\u2013\u2014-]+$/,'')+'…'}while(words.length>1&&!fits(s));
+  const words=text.split(' ');let s;
+  do{words.pop();s=words.join(' ').replace(/[\s,;:.(–—-]+$/,'')}while(words.length>1&&!fits(s));
   return s}
 function fullTitle(card){const h=card.querySelector('h3');return h.dataset.full??=h.textContent}
-function fitTitles(){for(const h of document.querySelectorAll('.caption h3')){const full=fullTitle(h.closest('article')),t=h.querySelector('a')||h.firstChild;if(!t.style)continue;
-  t.style.whiteSpace='nowrap';t.textContent=cutTitle(full,s=>{t.textContent=s;return t.getBoundingClientRect().width<=h.clientWidth});
-  if(t.textContent===full){t.removeAttribute('title');t.removeAttribute('aria-label')}else{t.title=full;t.setAttribute('aria-label',full)}}}
+/* The saved image always has the complete name, on as many lines as it needs. */
+function wholeName(card){return card.querySelector('h3').dataset.name||fullTitle(card)}
+function fitTitles(){for(const h of document.querySelectorAll('.caption h3')){const card=h.closest('article'),full=fullTitle(card),whole=wholeName(card),a=h.querySelector('a');if(!a||h.dataset.open)continue;
+  let dots=h.querySelector('.dots');if(!dots){dots=document.createElement('button');dots.className='dots';dots.textContent='…';dots.title='Show the full name';dots.setAttribute('aria-label','Show the full name');h.append(dots)}
+  h.style.whiteSpace='nowrap';
+  const fits=s=>{a.textContent=s;dots.hidden=s===whole;return a.getBoundingClientRect().width+dots.getBoundingClientRect().width<=h.clientWidth};
+  a.textContent=cutTitle(full,fits);dots.hidden=a.textContent===whole;
+  if(dots.hidden){dots.remove();a.removeAttribute('title');a.removeAttribute('aria-label')}else{a.title=whole;a.setAttribute('aria-label',whole)}}}
+document.addEventListener('click',e=>{const dots=e.target.closest('.dots');if(!dots)return;
+  const h=dots.closest('h3'),a=h.querySelector('a');h.dataset.open=1;h.style.whiteSpace='';a.textContent=wholeName(h.closest('article'));
+  a.removeAttribute('title');a.removeAttribute('aria-label');a.focus({preventScroll:true});dots.remove()});
 fitTitles();new ResizeObserver(fitTitles).observe(document.querySelector('main'));
 /* Draws one card as an image: the flat stripes, the codes, the source and the painted swatches. Returns a canvas, or SVG text. */
 function paletteImage(card,svg){
@@ -148,14 +159,14 @@ function paletteImage(card,svg){
   const write=(lines,x,y,font,fill,step,align='left')=>{g.font=font;g.fillStyle=fill;g.textAlign=align;lines.forEach((l,i)=>g.fillText(l,x,y+i*step))};
   const cols=all('.stripes button').map(b=>b.dataset.hex),cw=IN/cols.length;
   const names=all('.codes div').map(d=>wrap([...d.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' '),`19px ${sans}`,cw-16));
-  g.font=`700 46px ${head}`;const title=[cutTitle(fullTitle(card),s=>g.measureText(s).width<=IN)];
+  const title=wrap(wholeName(card),`700 46px ${head}`,IN);
   const meta=wrap($('.caption p').dataset.credit,`22px ${sans}`,IN);
   const roles=all('.role'),barH=380,rowH=150;
   const yCode=M+barH+34,yTitle=yCode+Math.max(...names.map(n=>n.join('')?n.length:0))*25+68;
   const yMeta=yTitle+(title.length-1)*54+38,yLine=yMeta+(meta.length-1)*30+26,yRole=yLine+50;
   const H=yRole+Math.ceil(roles.length/2)*(rowH+44)+M+30;
   const home='• github.com/pikelet/matisse';g.font=`15px ${sans}`;const homeW=g.measureText(home).width;
-  if(svg)g=svgPen(W,H,$('.badge').textContent+' '+fullTitle(card));
+  if(svg)g=svgPen(W,H,$('.badge').textContent+' '+wholeName(card));
   else{canvas.width=W*2;canvas.height=H*2;g=canvas.getContext('2d');g.scale(2,2)}
   g.fillStyle='#F3F3F3';g.fillRect(0,0,W,H);
   cols.forEach((h,i)=>{const a=Math.round(M+i*cw),b=Math.round(M+(i+1)*cw);g.open?.(`palette ${i+1} ${h}`);g.fillStyle=h;g.fillRect(a,M,b-a,barH);

@@ -100,9 +100,10 @@ def load_lovers():
 def load_museum():
     d = json.loads((ROOT / "data/museum-art.json").read_text())
     return {f"mu:{i}": dict(id=f"mu:{i}", hexes=["#" + h for h in colours.split()], names=None, title=title,
+                            full=full[0] if full else title,     # the saved image shows the complete name
                             by=", ".join(x for x in (artist, date) if x), museum=d["museums"][i[:3]],
                             ref=", ".join(x for x in (title, artist, date, d["museums"][i[:3]]) if x), url=url)
-            for i, title, artist, date, url, colours in d["works"]}
+            for i, title, artist, date, url, colours, *full in d["works"]}
 
 
 def load_hunt(path):
@@ -341,6 +342,7 @@ def card(p):
     file = f'{SOURCES[kind].lower().replace(" ", "-")}-{name}'
     if p["url"]:
         title = f'<a href="{e(p["url"])}">{title}</a>'
+    whole = f' data-name="{e(p["full"])}"' if p.get("full") else ""
     url = e(p["url"] or "")
     # The saved image gives the source in one line. The page has it in the section heading.
     credit = dict(sw="A Dictionary of Color Combinations • Sanzo Wada", ch=f"colorhunt.co • {url}", cl="Offline backup data • ColourLovers",
@@ -349,7 +351,7 @@ def card(p):
                 mu=f'{e(p.get("by", ""))}<br>{e(p.get("museum", ""))}')[kind]
     return (f'<article><div class="pictures">{pictures.flowers(c)}{pictures.cat(c)}{pictures.valley(c)}{pictures.room(c)}</div>'
             f'<div class="plain"><div class="stripes">{stripes}</div><div class="codes">{codes}</div>'
-            f'<div class="caption"><div><h3>{title}</h3><p data-credit="{credit}">{meta}</p></div><span class="badge {kind}">{SOURCES[kind]}</span></div></div>'
+            f'<div class="caption"><div><h3{whole}>{title}</h3><p data-credit="{credit}">{meta}</p></div><span class="badge {kind}">{SOURCES[kind]}</span></div></div>'
             f'<div class="get" data-file="{file}"><button class="image" aria-expanded="false">Save as image</button>'
             f'<button class="app" aria-expanded="false">Download palette file</button></div>'
             f'<p class="why">{e(p["why"])}</p><div class="roles">{rows}</div></article>')
@@ -420,6 +422,9 @@ def heading(brief):
 
 def write_page(out, data, show_tips=False):
     picks, notice = data["palettes"], data["notice"]
+    if any(p["id"].startswith("mu:") and "full" not in p for p in picks):     # a page from before the complete names
+        works = load_museum()
+        picks = [{**p, **{k: works[p["id"]][k] for k in ("title", "full")}} if p["id"] in works else p for p in picks]
     blurb = dict(sw="Printed colour combinations by the Japanese artist Sanzo Wada, 1930s.",
                  ch="Four-colour palettes by the Color Hunt community.", cl="Offline backup data.",
                  mu="Colours measured from public domain paintings and prints in two museums.")
