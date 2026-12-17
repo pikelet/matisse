@@ -19,7 +19,7 @@
 
 Give matisse a short brief: a mood, a place, a line from your sketchbook. It makes one page with 12 palettes:
 
-- **4 from Sanzo Wada**, from *A Dictionary of Color Combinations*, with the original colour names
+- **4 by Sanzo Wada**, from *A Dictionary of Color Combinations*, with the original colour names
 - **4 from Color Hunt**, each with a link to its page
 - **4 from museum art**, with colours measured from public domain paintings and prints
 
@@ -91,7 +91,7 @@ Then ask for changes, such as "more purples" or "swap the second one".
 | Krita, GIMP, Inkscape | `.gpl` |
 | Figma, Sketch | `.svg` |
 
-For code, ask Claude to export a palette. You get JSON, CSS variables and an SVG swatch sheet.
+For code, ask matisse to export a palette. You get JSON, CSS variables and an SVG swatch sheet.
 
 ## No generative AI artwork
 
