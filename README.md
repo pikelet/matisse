@@ -31,7 +31,7 @@ Each palette appears in the same four pictures: tulips in a jar, a cat asleep on
 /matisse Silver-white winters that melt into springs
 ```
 
-The animation at the top scrolls through the page that this brief made. To view the page yourself, see [`docs/example.html`](docs/example.html)
+The animation at the top scrolls through the page that this brief made. To view the page yourself, see [pikelet.github.io/matisse](https://pikelet.github.io/matisse/).
 
 matisse also gives a reason for each palette and recommends one. For this brief, it chose a Monet:
 
