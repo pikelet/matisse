@@ -7,7 +7,7 @@ description: Find colour palette inspiration for illustrations and designs. Alwa
 
 The name of this skill is always lowercase: "matisse", also at the start of a sentence. Use the capital only for the artist, Henri Matisse.
 
-Turn a brief into 12 palettes: always 4 from Sanzo Wada, 4 from Color Hunt and 4 from museum art. Label every palette with its source, in the page and in your message. The user wants to compare the sources, so never merge them into one list and never omit one without a reason.
+Turn a brief into 12 palettes: always 4 from Sanzo Wada, 4 from Color Hunt and 4 from museum art. Label every palette with its source in the page. The user wants to compare the sources, so never merge them into one list and never omit one without a reason.
 
 `palette.py` below means `python3 <this skill's folder>/scripts/palette.py`. It needs no packages.
 
@@ -82,7 +82,7 @@ palette.py build --hunt hunt.json --brief "Rainy evening, cosy, one bright accen
 
 Color Hunt does not name its palettes, so give each `ch:` pick a name between the code and the reason. Use two or three plain colour words, in the order of the stripes, such as "Cream, Sage and Rose". Name what is there and not the mood of the brief, so that the name is still true for another brief. Do not use one name twice on a page. The name is also used in the file names.
 
-Put the picks of each source in order, strongest first. "My pick" must be the first palette of its source.
+Put the picks of each source in order, strongest first. The "Start here" palette must be the first of its source.
 
 Write `palettes/<short-name>/` in the user's project folder. The script stops if a source does not have exactly 4 palettes, or if a Color Hunt code is not in `hunt.json`. Fix the input. Do not edit the output by hand.
 
@@ -122,14 +122,13 @@ Look at the page before you show it. Replace a palette if its pictures are hard 
 
 ## 5. Show the options
 
-Show `preview.html` to the user. The page already has the hex codes and the reasons, so keep your message to these four lines:
+Show `preview.html` to the user. The page already has the names, the hex codes and the reasons, so your message is only these two lines:
 
-> **Sanzo Wada:** No. 288, No. 202, No. 227, No. 320
-> **Color Hunt:** [Espresso, Orange and Flame](https://colorhunt.co/palette/…), and the other 3 names with links
-> **Museum art:** [Gardener's House at Antibes](https://clevelandart.org/art/1916.1044) (Claude Monet), and the other 3 titles with links and artists
-> **My pick:** one palette and one short reason.
+> Your 12 palettes for "Rainy evening, cosy, one bright accent" are in the [preview](palettes/rainy-evening/preview.html).
+>
+> **Start here:** [Gardener's House at Antibes](https://clevelandart.org/art/1916.1044), under Museum art. One short reason.
 
-Add nothing else, such as a summary of the brief, how you searched, or a list of what the page can do. The only exception is a problem that the user must know about, in one sentence.
+Do not name the other palettes, and add nothing else, such as how you searched or what the page can do. The only exception is a problem that the user must know about, in one sentence.
 
 ## 6. Export the choice
 
