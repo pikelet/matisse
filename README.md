@@ -61,6 +61,7 @@ Start a new Claude Code session, then type `/matisse` and your brief.
 Type `/matisse` with a brief, or ask for a palette in your own words.
 
 ```text
+/matisse raindrops on roses and whiskers on kittens
 /matisse colours from pokemon pokopia
 /matisse something that goes with #f85ba2
 ```
