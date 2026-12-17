@@ -122,18 +122,14 @@ Look at the page before you show it. Replace a palette if its pictures are hard 
 
 ## 5. Show the options
 
-Show `preview.html` to the user. In your message, use this form:
+Show `preview.html` to the user. The page already has the hex codes and the reasons, so keep your message to these four lines:
 
-> **Sanzo Wada**
-> - **No. 288** `#F99D1B` `#644B1E` `#7A4456` `#111314`: why it fits (4 lines)
->
-> **Color Hunt**
-> - **[Espresso, Orange and Flame](https://colorhunt.co/palette/…)** `#2F2519` `#4A3F35` `#FA7D09` `#FF4301`: why it fits (4 lines)
->
-> **Museum art**
-> - **[Gardener's House at Antibes](https://clevelandart.org/art/1916.1044)**, Claude Monet, 1888 `#B4B2B5` `#C37E76` `#54708F` `#26563F` `#839970`: why it fits (4 lines)
->
-> **My pick:** one palette and one reason.
+> **Sanzo Wada:** No. 288, No. 202, No. 227, No. 320
+> **Color Hunt:** [Espresso, Orange and Flame](https://colorhunt.co/palette/…), and the other 3 names with links
+> **Museum art:** [Gardener's House at Antibes](https://clevelandart.org/art/1916.1044) (Claude Monet), and the other 3 titles with links and artists
+> **My pick:** one palette and one short reason.
+
+Add nothing else, such as a summary of the brief, how you searched, or a list of what the page can do. The only exception is a problem that the user must know about, in one sentence.
 
 ## 6. Export the choice
 
